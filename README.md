@@ -15,9 +15,10 @@
 ## 安装
 
 ```bash
-pip install .        # 本地安装
-# 或直接运行
-python -m filefind --help
+python -m pip install .
+filefind --version
+# 源码开发时可直接运行
+PYTHONPATH=src python -m filefind --help
 ```
 
 ## 使用
@@ -76,14 +77,14 @@ for path in results:
 ## 测试
 
 ```bash
-python -m unittest discover -s tests -v
+PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-14 个单元测试:核心过滤(通配符 / 大小 / 时间 / 递归 / 排序)+ CLI 端到端(人类可读 / JSON / 错误处理),全部在临时目录真实构造文件验证。
+15 个单元测试:核心过滤(通配符 / 大小 / 时间 / 递归 / 排序)+ CLI 端到端(人类可读 / JSON / 错误处理 / 非 UTF-8 终端),全部在临时目录真实构造文件验证。
 
 ## CI
 
-GitHub Actions:ubuntu / windows / macos × Python 3.9 / 3.11 / 3.13,共 9 组合,含冒烟测试。
+GitHub Actions 构建 wheel/sdist 后,在 ubuntu-24.04 / windows / macos × Python 3.9 / 3.11 / 3.13 的九个组合中离线安装真实 wheel,并于仓库外运行已安装冒烟与全部测试。
 
 ## License
 

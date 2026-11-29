@@ -4,10 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "filefind"
-version = "1.0.0"
+version = "1.0.1"
 description = "filefind —— 零依赖的文件搜索命令行工具:按通配符/大小/修改时间过滤,递归目录树,支持 JSON 输出"
 readme = "README.md"
 requires-python = ">=3.9"
+dependencies = []
 license = { text = "MIT" }
 authors = [{ name = "JAKE1266" }]
 keywords = ["find", "search", "files", "glob", "fnmatch", "cli"]
